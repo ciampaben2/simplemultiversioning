@@ -99,3 +99,11 @@ What happens at runtime:
     At this point, the function pointers are ready to be called. Upon every
     call, the pointers are implicitly dereferenced, adding a small amount of
     overhead.
+
+Dependencies:
+    Winsock2
+    Boost Libraries
+
+Notes:
+    This program gets flagged by my antivirus software, and I had to add it to
+    a whitelist.
