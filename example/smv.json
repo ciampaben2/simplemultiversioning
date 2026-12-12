@@ -1,0 +1,56 @@
+{
+    "input_source_path": "src/math.cpp",
+    "function_sigs": [
+        {
+            "namespaces": ["math"],
+            "return_type": "void",
+            "name": "add",
+            "param_list": "(std::vector<float>&, const std::vector<float>&)",
+            "suffix": ""
+        }, {
+            "namespaces": ["math"],
+            "return_type": "void",
+            "name": "sub",
+            "param_list": "(std::vector<float>&, const std::vector<float>&)",
+            "suffix": ""
+        }, {
+            "namespaces": ["math"],
+            "return_type": "void",
+            "name": "mul",
+            "param_list": "(std::vector<float>&, const std::vector<float>&)",
+            "suffix": ""
+        }, {
+            "namespaces": ["math"],
+            "return_type": "void",
+            "name": "div",
+            "param_list": "(std::vector<float>&, const std::vector<float>&)",
+            "suffix": ""
+        }
+    ],
+    "versions": [
+        {
+            "version_name": "avx",
+            "obj_file_path": "build/math_avx.o",
+            "compile_cmd": "clang++ src/math.cpp -O3 -pipe -mavx2 -c -o build/math_avx.o -DSMV_NAME=avx",
+            "support_flag": "avx2",
+            "support_macro": "__AVX2__"
+        }, {
+            "version_name": "sse",
+            "obj_file_path": "build/math_sse.o",
+            "compile_cmd": "clang++ src/math.cpp -O3 -pipe -msse2 -c -o build/math_sse.o -DSMV_NAME=sse",
+            "support_flag": "sse2",
+            "support_macro": "__SSE2__"
+        }, {
+            "version_name": "scalar",
+            "obj_file_path": "build/math_scalar.o",
+            "compile_cmd": "clang++ src/math.cpp -O3 -pipe -mno-sse -c -o build/math_scalar.o -DSMV_NAME=scalar",
+            "support_flag": "",
+            "support_macro": ""
+        }
+    ],
+    "output_header_path": "include/smv_math.hpp",
+    "output_source_path": "src/smv_math.cpp",
+    "includes": [
+        "<vector>"
+    ]
+}
